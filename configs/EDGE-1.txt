@@ -1,0 +1,95 @@
+Current configuration : 1241 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname EDGE-1
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 200.0.1.2 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0
+ ip address 200.0.1.6 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet2/0
+ ip address 10.0.1.1 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet3/0
+ ip address 10.0.2.1 255.255.255.252
+ ip ospf cost 100
+ ip nat inside
+ duplex auto
+ speed auto
+!
+router ospf 1
+ router-id 10.10.10.1
+ log-adjacency-changes
+ network 10.0.1.0 0.0.0.3 area 0
+ network 10.0.2.0 0.0.0.3 area 0
+ default-information originate
+!
+ip nat inside source list 1 interface GigabitEthernet0/0 overload
+ip nat inside source list 2 interface GigabitEthernet1/0 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 200.0.1.1 
+ip route 0.0.0.0 0.0.0.0 200.0.1.5 10
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 192.168.0.0 0.0.255.255
+access-list 2 permit 192.168.0.0 0.0.255.255
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

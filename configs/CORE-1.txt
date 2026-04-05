@@ -1,0 +1,233 @@
+Current configuration : 4423 bytes
+!
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname CORE-1
+!
+!
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+ip dhcp excluded-address 192.168.30.1 192.168.30.10
+ip dhcp excluded-address 192.168.40.1 192.168.40.10
+ip dhcp excluded-address 192.168.50.1 192.168.50.10
+!
+ip dhcp pool VLAN10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN20
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN30
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN40
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 8.8.8.8
+ip dhcp pool VLAN50
+ network 192.168.50.0 255.255.255.0
+ default-router 192.168.50.1
+ dns-server 8.8.8.8
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree vlan 10,20,30,40,50,99,666 priority 24576
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 666
+ switchport trunk allowed vlan 10,20,30,40,50,99,666
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 666
+ switchport trunk allowed vlan 10,20,30,40,50,99,666
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/2
+ no switchport
+ ip address 10.0.1.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ no switchport
+ ip address 10.0.1.6 255.255.255.252
+ ip ospf cost 3000
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/4
+ switchport trunk native vlan 666
+ switchport trunk allowed vlan 10,20,30,40,50,99,666
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/5
+!
+interface GigabitEthernet1/0/6
+!
+interface GigabitEthernet1/0/7
+!
+interface GigabitEthernet1/0/8
+!
+interface GigabitEthernet1/0/9
+!
+interface GigabitEthernet1/0/10
+!
+interface GigabitEthernet1/0/11
+!
+interface GigabitEthernet1/0/12
+!
+interface GigabitEthernet1/0/13
+!
+interface GigabitEthernet1/0/14
+!
+interface GigabitEthernet1/0/15
+!
+interface GigabitEthernet1/0/16
+!
+interface GigabitEthernet1/0/17
+!
+interface GigabitEthernet1/0/18
+!
+interface GigabitEthernet1/0/19
+!
+interface GigabitEthernet1/0/20
+!
+interface GigabitEthernet1/0/21
+!
+interface GigabitEthernet1/0/22
+!
+interface GigabitEthernet1/0/23
+ switchport trunk native vlan 666
+ switchport trunk allowed vlan 10,20,30,40,50,99,666
+ switchport mode trunk
+ channel-protocol lacp
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/24
+ switchport trunk native vlan 666
+ switchport trunk allowed vlan 10,20,30,40,50,99,666
+ switchport mode trunk
+ channel-protocol lacp
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/1/1
+!
+interface GigabitEthernet1/1/2
+!
+interface GigabitEthernet1/1/3
+!
+interface GigabitEthernet1/1/4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 0060.7020.3201
+ ip address 192.168.10.2 255.255.255.0
+ standby 1 ip 192.168.10.1
+ standby 1 priority 110
+ standby 1 preempt
+!
+interface Vlan20
+ mac-address 0060.7020.3202
+ ip address 192.168.20.2 255.255.255.0
+ standby 2 ip 192.168.20.1
+ standby 2 priority 110
+ standby 2 preempt
+!
+interface Vlan30
+ mac-address 0060.7020.3203
+ ip address 192.168.30.2 255.255.255.0
+ standby 3 ip 192.168.30.1
+ standby 3 priority 110
+ standby 3 preempt
+!
+interface Vlan40
+ mac-address 0060.7020.3204
+ ip address 192.168.40.2 255.255.255.0
+ standby 4 ip 192.168.40.1
+ standby 4 priority 110
+ standby 4 preempt
+!
+interface Vlan50
+ mac-address 0060.7020.3205
+ ip address 192.168.50.2 255.255.255.0
+ standby 5 ip 192.168.50.1
+ standby 5 priority 110
+ standby 5 preempt
+!
+interface Vlan99
+ mac-address 0060.7020.3206
+ ip address 192.168.99.1 255.255.255.0
+!
+router ospf 1
+ router-id 10.10.10.10
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet1/0/2
+ no passive-interface GigabitEthernet1/0/3
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ network 192.168.30.0 0.0.0.255 area 0
+ network 192.168.40.0 0.0.0.255 area 0
+ network 192.168.50.0 0.0.0.255 area 0
+ network 10.0.1.0 0.0.0.3 area 0
+ network 10.0.1.4 0.0.0.3 area 0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.0.1.1 
+ip route 0.0.0.0 0.0.0.0 10.0.1.5 5
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
